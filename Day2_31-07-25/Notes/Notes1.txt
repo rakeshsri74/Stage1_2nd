@@ -1,0 +1,51 @@
+Step 1: Create a New Vite Project
+	npm create vite@latest my-react-app --template react
+Step 2: Navigate to the Project Directory
+	cd my-react-app
+Step 3: Install Dependencies
+ 
+Install the necessary dependencies using Yarn:
+ 
+yarn
+This will install all the required packages for your React project.
+ 
+Step 4: Start the Development Server
+ 
+To start the development server, run:
+ 
+yarn run dev
+npm run dev
+vite
+This command will start the Vite development server and you can access your project at http://localhost:5173/
+2
+.
+ 
+Step 5: Preview Your App on Mobile
+ 
+To preview your app on a mobile device connected to the same network, stop the current server using CTRL+C and run:
+ 
+yarn run dev --host
+This will expose your app to the local network, allowing you to access it via your mobile device
+2
+.
+ 
+Step 6: Build for Production
+ 
+To create an optimized build for production, run:
+ 
+yarn run build
+This command will generate a dist folder with minified source files ready for deployment
+2
+.
+ 
+Additional Tips
+ 
+Removing Boilerplate Code: You can remove the default boilerplate files from the src/ directory to set up a new application structure
+2
+.
+ 
+Adding Components and CSS: Create new components and add CSS files to style your app. For example, you can create a Welcome component and add a custom CSS file to style it
+2
+.
+ 
+By following these steps, you can quickly set up and run a React project using Vite, benefiting from its fast development and build processes.

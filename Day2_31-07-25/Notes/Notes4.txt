@@ -1,0 +1,30 @@
+Function based componets
+Class based components
+--------------------------------------------------
+React component Life Cycle
+
+The component is devided in four phases
+1.Initial Phase
+2.Mounting Phase
+3.Updating Phase
+4.Unmounting phase
+
+1.Initial phase
+a.getDefaltProps()
+b.getInitialState()
+
+2.Mounting Phase
+a.componentWillMount()
+b.ComponentDidMount()
+c.render()
+
+3.Updating Phase
+a.componentWillRecieveProps()
+b.shouldComponentUpdate()
+c.componentWillUpdate()
+d.render()
+e.componentDidUpdate()
+
+4.Unmounting phase
+a.componentWillUnmount()
+

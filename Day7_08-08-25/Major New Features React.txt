@@ -1,0 +1,459 @@
+ Major New Features
+1. Unified “Framework Mode” (SSR + SSG + HMR)
+
+A single package now supports SSR, static prerendering, file-based or config-based routes, and Hot Module Replacement—no need for Next.js or Remix separately 
+
+
+Includes bundler optimizations like tree-shaking, code-splitting, and asset caching 
+
+
+2. Enhanced Type Safety & TS Integration
+
+Better TypeScript support across loaders/actions, route params, navigate/href utilities, and component props 
+
+
+Developer tooling auto-generates route types for compile-time safety 
+
+
+3. Declarative Data APIs (Loaders, Actions, Deferred)
+
+Loaders/actions in route definitions enable declarative data fetching and mutation. Loaders now return JSON via json() (v7 makes this type-safe) 
+
+
+Support for defer() to progressively stream multiple data sources using Suspense/Await 
+
+
+4. Granular Lazy Loading & Prefetching
+
+Use unstable_patchRoutesOnNavigation for on-demand route loading during navigation, reducing initial bundle size 
+
+Built-in prefetch on Link hover improves perceived performance .
+
+5. Route-Level Error Boundaries
+
+errorElement per route allows isolating failures (e.g., loader errors) instead of a global fallback 
+
+6. Middleware API (unstable)
+
+Enables request interception on both client and server via unstable_middleware / future.unstable_middleware flags—ideal for auth flows 
+
+7. Improved Navigation API & Href Utility
+
+Type-safe navigation using objects:
+
+
+
+8. Layout Routes & Nested UI
+
+Shared layout components using <Outlet> support Suspense and streamline UI consistency—improved support over v6 
+
+
+npm create vite@latest my-react-app -- --template react
+cd my-react-app
+npm install
+npm run dev
+
+npm install react-router-dom@latest
+
+
+
+Alternative: Using create-react-app (NOT recommended for new projects)
+
+npx create-react-app my-react-app
+cd my-react-app
+
+# Then upgrade React to version 19
+npm install react@19 react-dom@19
+
+
+
+
+Folder Structure
+
+src/
+├── main.tsx
+
+├── routes/
+│   ├── root.tsx
+│   ├── about.tsx
+│   └── error-page.tsx
+
+
+main.tsx
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import {
+  RouterProvider,
+  createBrowserRouter,
+} from 'react-router-dom';
+import Root, { loader as rootLoader } from './routes/root';
+import About from './routes/about';
+import ErrorPage from './routes/error-page';
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Root />,
+    loader: rootLoader,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        path: 'about',
+        element: <About />,
+      },
+    ],
+  },
+]);
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <RouterProvider router={router} />
+  </React.StrictMode>
+);
+
+
+routes/root.tsx
+
+import { Outlet, Link, useLoaderData } from 'react-router-dom';
+
+export async function loader() {
+  const response = await fetch('https://jsonplaceholder.typicode.com/users/1');
+  if (!response.ok) throw new Response("Failed to load user", { status: 500 });
+  return response.json();
+}
+
+export default function Root() {
+  const user = useLoaderData() as { name: string };
+
+  return (
+    <div>
+      <h1>Welcome, {user.name}</h1>
+      <nav>
+        <Link to="/">Home</Link> | <Link to="about">About</Link>
+      </nav>
+      <hr />
+      <Outlet />
+    </div>
+  );
+}
+
+routes/about.tsx
+
+export default function About() {
+  return <h2>This is the About Page.</h2>;
+}
+
+
+routes/error-page.tsx
+
+import { useRouteError, isRouteErrorResponse } from 'react-router-dom';
+
+export default function ErrorPage() {
+  const error = useRouteError();
+  console.error(error);
+
+  if (isRouteErrorResponse(error)) {
+    return (
+      <div>
+        <h1>Oops!</h1>
+        <p>{error.statusText || "Something went wrong"}</p>
+        <p>Status: {error.status}</p>
+      </div>
+    );
+  }
+
+  return <p>Unknown error occurred.</p>;
+}
+
+npm run dev
+
+
+--------------------------------------------------------------------------------------
+
+Auth Guard
+
+1. Fake Auth Utility (auth.ts)
+
+// src/auth.ts
+export const authProvider = {
+  isAuthenticated: false,
+  login(cb: () => void) {
+    authProvider.isAuthenticated = true;
+    setTimeout(cb, 100); // fake async
+  },
+  logout(cb: () => void) {
+    authProvider.isAuthenticated = false;
+    setTimeout(cb, 100);
+  }
+};
+
+
+2. Auth Guard Component (RequireAuth.tsx)
+
+// src/RequireAuth.tsx
+import { Navigate, useLocation } from "react-router-dom";
+import { authProvider } from "./auth";
+
+export default function RequireAuth({ children }: { children: JSX.Element }) {
+  const location = useLocation();
+
+  if (!authProvider.isAuthenticated) {
+    // Redirect unauthenticated users to /login
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return children;
+}
+
+
+3. Protected Page (Dashboard.tsx)
+
+// src/Dashboard.tsx
+export default function Dashboard() {
+  return <h2>Protected Dashboard Page</h2>;
+}
+
+
+4. Public Login Page (Login.tsx)
+
+// src/Login.tsx
+import { useNavigate, useLocation } from "react-router-dom";
+import { authProvider } from "./auth";
+
+export default function Login() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = (location.state as any)?.from?.pathname || "/";
+
+  const handleLogin = () => {
+    authProvider.login(() => {
+      navigate(from, { replace: true });
+    });
+  };
+
+  return (
+    <div>
+      <h2>Please log in</h2>
+      <button onClick={handleLogin}>Log in</button>
+    </div>
+  );
+}
+
+
+5. Router Setup (main.tsx)
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import {
+  createBrowserRouter,
+  RouterProvider,
+} from "react-router-dom";
+
+import Dashboard from "./Dashboard";
+import Login from "./Login";
+import RequireAuth from "./RequireAuth";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <h1>Home Page (Public)</h1>,
+  },
+  {
+    path: "/login",
+    element: <Login />,
+  },
+  {
+    path: "/dashboard",
+    element: (
+      <RequireAuth>
+        <Dashboard />
+      </RequireAuth>
+    ),
+  }
+]);
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <RouterProvider router={router} />
+  </React.StrictMode>
+);
+
+
+
+--------------------------------------------------------------
+Context API
+
+src/
+├── AuthContext.tsx     ← global auth provider (token-based)
+├── RequireAuth.tsx     ← guard for protected routes
+├── Dashboard.tsx       ← protected component
+├── Login.tsx           ← login page
+├── main.tsx            ← router + provider setup
+
+
+1. AuthContext.tsx – Global Auth Provider
+
+import React, { createContext, useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+interface AuthContextType {
+  isAuthenticated: boolean;
+  login: (cb?: () => void) => void;
+  logout: (cb?: () => void) => void;
+}
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const navigate = useNavigate();
+
+  const login = (cb?: () => void) => {
+    setIsAuthenticated(true);
+    cb?.();
+  };
+
+  const logout = (cb?: () => void) => {
+    setIsAuthenticated(false);
+    navigate("/login");
+    cb?.();
+  };
+
+  return (
+    <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+// Hook to use auth context
+export const useAuth = () => {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error("useAuth must be used within AuthProvider");
+  return ctx;
+};
+
+
+ 2. RequireAuth.tsx – Auth Guard
+
+import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "./AuthContext";
+
+export default function RequireAuth({ children }: { children: JSX.Element }) {
+  const { isAuthenticated } = useAuth();
+  const location = useLocation();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return children;
+}
+
+
+3. Login.tsx
+
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "./AuthContext";
+
+export default function Login() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = (location.state as any)?.from?.pathname || "/";
+
+  const handleLogin = () => {
+    login(() => {
+      navigate(from, { replace: true });
+    });
+  };
+
+  return (
+    <div>
+      <h2>Login Page</h2>
+      <button onClick={handleLogin}>Log in</button>
+    </div>
+  );
+}
+
+
+4. Dashboard.tsx
+
+import { useAuth } from "./AuthContext";
+
+export default function Dashboard() {
+  const { logout } = useAuth();
+
+  return (
+    <div>
+      <h2>Welcome to the Dashboard (Protected)</h2>
+      <button onClick={() => logout()}>Logout</button>
+    </div>
+  );
+}
+
+
+5. main.tsx – Setup Router + AuthProvider
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import {
+  createBrowserRouter,
+  RouterProvider,
+} from "react-router-dom";
+
+import Login from "./Login";
+import Dashboard from "./Dashboard";
+import RequireAuth from "./RequireAuth";
+import { AuthProvider } from "./AuthContext";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <h1>Public Home Page</h1>,
+  },
+  {
+    path: "/login",
+    element: <Login />,
+  },
+  {
+    path: "/dashboard",
+    element: (
+      <RequireAuth>
+        <Dashboard />
+      </RequireAuth>
+    ),
+  }
+]);
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  </React.StrictMode>
+);
+
+
+Auth state is global using React Context
+
+Protected routes use <RequireAuth> to block access
+
+After login, users are redirected back to the page they came from
+
+Logout updates state and navigates to login page
+
+------------------------------------------------------------------------
+
+Persist login using localStorage?
+
+Token-based auth using JWT?
+
+Integration with React Query or Axios?
+
+
+
+
+
+

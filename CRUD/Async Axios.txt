@@ -1,0 +1,84 @@
+In React, Context provides a way to pass data through the component tree without having to pass props manually at every level. It’s especially useful for things like themes, authentication status, language preferences, or any other data that many components need access to.
+
+Why use Context?
+Imagine you have a deeply nested component that needs access to some data from the top-level component. Instead of passing that data through every intermediate component (which can be messy), Context lets you make that data globally available within a specific part of your component tree.
+
+Basic Syntax
+Create a Context
+
+import React from 'react';
+const MyContext = React.createContext();
+
+Provide a Value
+
+<MyContext.Provider value={someValue}>
+  <YourComponent />
+</MyContext.Provider>
+
+Consume the Context You can use the context in any child component with:
+
+import { useContext } from 'react';
+const value = useContext(MyContext);
+
+Or with the older method (for class components):
+
+<MyContext.Consumer>
+  {value => /* render something based on the context value */}
+</MyContext.Consumer>
+
+------------------------------------------------
+
+Axios and fetch can do the job of making HTTP requests, but they each have their own perks. Let’s break it down:
+
+Why Use Axios?
+Axios is a popular promise-based HTTP client that works both in the browser and in Node.js.. Here’s why many developers prefer it:
+
+Simpler Syntax: Axios automatically transforms request/response data to JSON.
+
+Better Error Handling: It throws errors only when the request fails (e.g. 4xx or 5xx), not just for network issues.
+
+Supports request cancellation, timeouts, and interceptors out of the box.
+
+Automatic CSRF protection in some scenarios (when using it with cookies).
+
+Example using Axios with async/await:
+
+import axios from 'axios';
+
+async function getData() {
+  try {
+    const response = await axios.get('https://api.example.com/data');
+    console.log(response.data);
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
+}
+
+Fetch + async/await
+Fetch is built into modern browsers, so no need to install anything. But it’s a bit more low-level.
+
+You manually handle JSON parsing (res.json())
+
+You have to check the response status to catch API errors
+
+Less feature-rich, but more lightweight.
+
+Example using fetch with async/await:
+
+async function getData() {
+  try {
+    const response = await fetch('https://api.example.com/data');
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+    const data = await response.json();
+    console.log(data);
+  } catch (error) {
+    console.error('Error fetching data:', error);
+  }
+}
+
+So Which One's Better?
+Go with Axios if you want more features and convenience.
+
+Stick with fetch if you want something light and native, or if you’re minimizing dependencies.

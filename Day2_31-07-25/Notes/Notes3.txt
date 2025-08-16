@@ -1,0 +1,35 @@
+State in React JS:
+
+The state is a built-in React object that is used to contain data or information about the component.A component's state can change over time; whenever it changes,the component re-renders.The change in state can happen as response to user action or system generated events and these changes determine the behaviour of the component and how it will render.
+
+There are two ways to initialize state in React component:-
+1.Directly inside class (Without constructor)
+2.Inside the constructor(With constructor)
+
+To change a value in the state object,use this.setState() method
+
+setState accept a function as its parameter
+
+this.setState(function(state,props) {return};
+
+====================================================================================================
+React Component API:-
+
+React JS component is a top level API.It makes the code completely individual and reusable in the application,It includes various method for:
+
+=>Creating elements
+=>Transforming elements
+=>Fragements
+
+1.setState()
+This method is used to update the state of the component.This method does not always replace the state immediately.Instead it only adds change to the original state.It is primary method that is used to update the user interface(UI)in response to event handlers and server responses.
+2.forceUpdate()
+This method allows us to update the component manually.
+3.findDOMNode()
+for DOM manipulation,you need to use RectDom.findDomNode() method.This method allows us to find or access the underlying DOM node.
+===================================================================================================
+
+
+
+
+

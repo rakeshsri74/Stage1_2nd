@@ -1,0 +1,208 @@
+1.What is Node.js?
+Steps:
+
+Install Node.js from https://nodejs.org
+
+Create a file called hello.js:
+
+console.log("Hello from Node.js!");
+
+
+Run it using the terminal:
+
+node hello.js
+
+
+2.Role of Node.js in Web Development
+
+npm init -y
+Install Express:
+npm install express
+
+Create app.js:
+
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => res.send('Hello World'));
+app.listen(3000, () => console.log('Server running'));
+
+node app.js
+
+Open: http://localhost:3000
+
+
+3.Node.js Architecture
+
+Create a file event-loop.js:
+
+setTimeout(() => console.log("Delayed"), 1000);
+console.log("Immediate");
+
+Run:
+node event-loop.js
+
+
+4.Single-threaded & Non-blocking I/O
+
+Create a file readfile.js:
+
+const fs = require('fs');
+fs.readFile('file.txt', 'utf8', (err, data) => {
+  console.log(data);
+});
+console.log("Read command issued");
+
+5.Module System in Node.js
+
+1.Create math.js:
+
+exports.add = (a, b) => a + b;
+
+
+Create app.js:
+
+const math = require('./math');
+console.log(math.add(2, 3));
+
+
+6.Exporting and Importing Modules
+
+Create logger.js:
+
+module.exports = function(msg) {
+  console.log("Log:", msg);
+};
+
+
+Create app.js:
+
+const log = require('./logger');
+log("App started");
+
+
+7.Core Node.js Modules
+
+Create osinfo.js:
+
+const os = require('os');
+console.log("Platform:", os.platform());
+
+
+8.File System (fs) Module
+
+Reading:
+
+Create a file input.txt with text content.
+
+Create read.js:
+
+const fs = require('fs');
+fs.readFile('input.txt', 'utf8', (err, data) => {
+  console.log(data);
+});
+
+
+Writing:
+3. Create write.js:
+
+const fs = require('fs');
+fs.writeFile('output.txt', 'Hello Node.js!', (err) => {
+  console.log('File written');
+});
+
+9. Creating a Basic HTTP Server
+
+Create server.js:
+
+const http = require('http');
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Hello from Node.js!');
+});
+server.listen(3000, () => console.log('Server running'));
+
+10.Handling HTTP Requests
+
+Create router.js:
+
+const http = require('http');
+
+http.createServer((req, res) => {
+  if (req.url === '/') res.end('Home Page');
+  else if (req.url === '/about') res.end('About Page');
+  else {
+    res.writeHead(404);
+    res.end('404 Not Found');
+  }
+}).listen(3000);
+
+
+11.Asynchronous Programming
+
+Use any of the following methods: callbacks, promises, or async/await to manage asynchronous tasks in Node.js.
+
+12.Callbacks
+Concept:
+	A callback is a function passed as an argument to another function, and is called once the async operation is completed.
+Drawbacks:
+	Callback Hell: deeply nested and hard-to-read code.
+
+	Difficult to manage multiple async steps or error handling.
+
+Create callback.js:
+
+const fs = require('fs');
+fs.readFile('file.txt', 'utf8', (err, data) => {
+  if (err) return console.error(err);
+  console.log(data);
+});
+
+
+13.Promises
+Concept:
+	A Promise represents a value that may be available now, later, or never. It has then() and catch() methods for chaining.
+Advantages over callbacks:
+	Cleaner and easier to read with chaining.
+
+	Centralized error handling via .catch().
+
+Create promise.js:
+
+const fs = require('fs').promises;
+
+fs.readFile('file.txt', 'utf8')
+  .then(data => console.log(data))
+  .catch(err => console.error(err));
+
+
+14.Async/Await
+Concept:
+	Async/Await is syntactic sugar over promises, making asynchronous code look and behave like synchronous code.
+Advantages:
+	Most readable and maintainable.
+
+	Looks synchronous, but is still non-blocking.
+
+	Try/catch for easier error handling.
+
+
+
+Create asyncawait.js:
+
+const fs = require('fs').promises;
+
+async function readFileAsync() {
+  try {
+    const data = await fs.readFile('file.txt', 'utf8');
+    console.log(data);
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+readFileAsync();
+
+
+
+
+

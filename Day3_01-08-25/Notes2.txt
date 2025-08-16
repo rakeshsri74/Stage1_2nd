@@ -1,0 +1,92 @@
+Adding Bootstrap for React
+
+1.Bootstrap as Dependency
+
+npm install bootstrap --save 
+npm install react-bootstrap --save
+
+------------------------------------------
+
+
+3.React Bootstrap Package
+
+===================================================================================================================
+React Hooks
+
+Hooks are the feature introduced in the React 16.8 version, it allows you to use state and other React feature without writing class.
+
+Hooks are the function which 'hook into' React state and lifecycle feature from function component, which does work inside class, will also used in function based component.
+
+Hooks are backward-compatible, which means it does not contain any breaking changes, Also it does not replace any react concept.
+
+When to use a Hook:
+If you are writing a function component,  and then you want to add some state to it or manage lifecycle.
+
+Rules Of Hooks:
+1.Only call Hooks at the Top level
+2.Only call Hooks from React function
+
+
+Built In Hooks
+
+useState
+useEffect
+useContext
+
+1. useState
+Use it when you need to track and update local state in a functional component.
+
+Example use cases:
+
+Form inputs: keeping track of input values.
+
+Toggling UI: open/close modal windows, dropdowns.
+
+Managing counters, themes, or any dynamic value on the page.
+
+const [count, setCount] = useState(0);
+
+2. useEffect
+Perfect for running side effects—operations that affect something outside the scope of the function.
+
+Example use cases:
+
+Fetching data when a component mounts or updates.
+
+Subscribing to events like window resize or keyboard input.
+
+Updating the document title or syncing with local storage.
+
+useEffect(() => {
+  document.title = `Count: ${count}`;
+}, [count]);
+
+
+
+3. useContext
+Ideal for sharing global data across components without passing props manually at every level.
+
+Example use cases:
+
+Theming and layout preferences.
+
+User authentication and session info.
+
+Managing app-wide settings or language/localization.
+
+const theme = useContext(ThemeContext);
+
+
+Additional Hooks
+useReducer
+The useReducer is similar to the useState Hook.
+It allows for custom state logic
+useCallBack
+The React useCallback Hooks returns a memorized callback function.
+useMemo
+useRef
+
+
+
+
+

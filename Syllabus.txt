@@ -1,0 +1,165 @@
+Day1--
+1. Introduction to React and Setting Up the Environment
+
+Key Concepts: 
+Components, 
+State, and Props, 
+Differences Between Class and Functional Components, 
+Introduction to React v18 Features (e.g., Automatic Batching, Concurrent Rendering), 
+Installing Node.js and npm, 
+Creating a React Application with create-react-app, 
+Understanding the Project Structure
+
+2. TypeScript Essentials for React
+
+Basic Types, 
+Type Annotations, 
+Interfaces and Type Aliases, 
+Functions, Classes, 
+Modules and Imports/Exports, 
+Generics, 
+Union and Intersection Types, T
+ype Assertions and Type Guards, 
+Asynchronous Programming
+
+3.JSX and Rendering Elements
+
+Writing JSX and Embedding Expressions, 
+JSX Syntax and Rules, 
+Differences Between JSX and HTML, 
+Rendering Elements with ReactDOM.createRoot, 
+Understanding React’s Virtual DOM, 
+Conditional Rendering with Ternaries and && Operators
+
+Day2
+
+4. Components and Props
+
+Defining and Exporting Components, 
+Understanding Component Reusability and Nesting, 
+Passing Data with Props, 
+Prop Types and Default Props, 
+Parent-to-Child Data Flow
+
+
+5. State and Event Handling
+
+Using useState Hook to Manage Local State, 
+Differences Between Props and State, 
+Event Handling Syntax in React, 
+Passing Event Handlers as Props, 
+Using Synthetic Event
+
+6. React Hooks
+
+Benefits of Hooks and Why They Replaced Class Components, 
+Basic Rules of Using Hooks, 
+useState for State Management, 
+useEffect for Side Effects and Lifecycle, 
+useRef for DOM Manipulation and Persistent Values
+
+Day3
+
+7. Component Lifecycle and Effects
+
+Executing Side Effects on Mount and Update, 
+Cleanup Functions and Component Unmounting, 
+Using Dependency Arrays for Conditional Execution, 
+Common Pitfalls and Best Practices with useEffect
+
+8. React Router and Navigation
+
+Installing React Router and Configuring Routes, 
+Basic Routing with BrowserRouter, 
+Route, and Link, 
+Nested Routes and Route Parameters, 
+Redirects and Programmatic Navigation, 
+useNavigate and useParams Hooks for Navigation
+
+Day4
+
+9. Forms and Controlled Components
+
+Building Controlled Components with State, 
+Managing Form Data and Submitting Forms, 
+Basic Validation in Controlled Components, 
+Integrating Form Libraries (e.g., Formik or React Hook Form)
+
+10. Context API for State Management
+
+Understanding Prop Drilling and When to Use Context, 
+Creating and Providing Context with createContext and Provider, 
+Accessing Context with useContext, 
+Best Practices for Using Context API in Larger Applications
+
+Day5
+
+11. Advanced State Management with Redux 
+
+Installing Redux and React-Redux Libraries, 
+Understanding Redux Concepts: 
+	Store, Actions, and Reducers, 
+Dispatching Actions and Reading State with 
+	useSelector and useDispatch, 
+Best Practices for Managing Complex State
+
+Day6
+
+12. Asynchronous Operations and Data Fetching
+
+Using fetch API to Make HTTP Requests, 
+Error Handling and Displaying Loading States, 
+Benefits of React Query for Caching and Synchronization,
+Optimistic Updates and Error Boundaries
+
+Day7
+
+13. Testing in React
+
+Setting Up Jest and Writing 
+Simple Unit Tests, 
+Testing Components, Props, and State, 
+Testing User Interactions with React Testing Library, 
+Overview of E2E Testing with Cypress (Basic Introduction)
+
+
+
+14. Introduction to Node.js
+
+Overview of Node.js and its role in web development, 
+Node.js architecture: 
+	Single-threaded, non-blocking I/O, Node.js 
+Module System - 
+	Understanding modules and require(), 
+Exporting and importing modules
+
+15. Core Node.js Modules
+
+File System Module (fs) - 
+	Reading and writing files, 
+	Basic asynchronous operations with fs (e.g., readFile and writeFile), 
+	HTTP Module - Creating a basic HTTP server, 
+	Handling simple HTTP requests and responses
+
+16. Asynchronous Programming Basics
+	Callbacks and Promises - Using callbacks for asynchronous operations, 
+	Introduction to Promises and .then() syntax, 
+	Async/Await Basics - Using async/await for cleaner asynchronous code
+
+26/05/26
+
+17. Debugging React Applications with Chrome DevTools
+	Setting Up the Environment, 
+	Launching the Application, 
+	Opening Chrome DevTools, 
+	Inspecting Elements, 
+	Debugging JavaScript, 
+	Debugging React Code
+
+18. Debugging with Visual Studio Code
+	Attaching Visual Studio Code Debugger, 
+	Breakpoints and Watches, 
+	Debugging State Management
+
+
+Frontend + Backend

@@ -1,0 +1,68 @@
+ES6:
+	ECMAScript
+	
+
+Introduction to TypeScript
+	
+TypeScript Introduction:
+
+What is TypeScript:
+
+Typescript is syntactic superset of JavaScript which add static typing.
+
+Allowing developers to add types.
+
+var x = "Hello"
+
+x:String="Hello"
+
+TypeScript being a "Syntatic Superset" means that it shares the same base syntax as JavaScript, but adds something to it.
+
+Why should I use TypeScript?
+
+Typescript allows specifying the types of data being passed around within the code, and has the ability to report errors when the type don't match.
+
+Typescript uses compile time type checking. which means it checks if the specified types before running the code, not while running the code.
+
+
+How do I use Typescript:
+
+A common way to use typescript is to use the Typescript compiler, which transpiles TypeScript into JavaScript.
+
+Typescript being converted into javascript means it runs anywhere that JavaScript runs.
+
+Installing the compiler:
+
+npm install -g typescript
+
+TypeScript support some simple types(primitives) type.
+Boolean
+number
+string
+bigint
+symbol
+
+Type Assignment
+
+When creating a variable, there are two main ways TypeScript assigns a type:
+	Explicit
+	Implicit
+
+Explicit Type:
+let firstName: string = "Dylan";
+
+Implicit type
+Typescript will "guess" the type, based on the assigned value.
+let firstName = "Rakesh";
+
+Type:any
+
+TypeScript Arrays:
+
+Class in typescript:
+
+public
+private
+protected
+
+ 

@@ -1,0 +1,113 @@
+There are two type of component
+Function based
+	=>Matterial UI
+npm install @mui/material @emotion/react @emotion/styled
+npm install @mui/icons-material
+
+Class Based
+	=>Bootstrap React
+npm install bootstrap
+============================================================================================================================
+
+React Form:
+
+Forms are an integral part of any modern web application. It allows the user to interact the application.
+
+There are mainly two types of form input in React:
+1.Uncontrolled Component
+2.Controlled Component
+
+Uncontrolled Component:
+Controlled Component:
+
+
+Controlled Component 		Vs		UnControlled Component
+1.It does not maintain its internal State	1.It maintains internal states
+2.Here data is controlled by the 		2.Here,data is controlled by the DOM itself
+parent component	
+3.It accepts its current value as a prop	3.It uses a ref for their current value
+4.It allows validation control			4.It does not allow validation control
+5.It has better control over the form 		5.It has limited control over the form elements and data
+elements and data
+
+================================================================================================================================
+
+Controlled Form:
+
+1. Controlled Components (Native React Forms)
+	You manage form state manually using useState for each input field.
+	 Pros:
+		Full control over state.
+
+		Easy to understand for beginners.
+
+		No additional library needed.
+	Cons:
+		Verbose for large forms.
+
+		Manual validation & handling.
+
+		Re-renders on every keystroke.
+---------------------------------------------------------------------------
+2. Formik
+	Description:
+		Formik is a popular form library for managing form state, validation, and submission in React.
+	Pros:
+		Built-in validation (Yup integration).
+
+		Field-level state management.
+
+		Supports nested forms and arrays.
+	Cons:
+		Slightly heavier bundle size.
+
+		More boilerplate than React Hook Form.
+	
+		Still uses controlled components underneath.
+------------------------------------------------------------------------------------------------
+3. React Hook Form
+	Description:
+		React Hook Form uses uncontrolled inputs and the power of React hooks to manage form state efficiently.
+	 Pros:
+		Minimal re-renders (better performance).
+
+		Lightweight and faster.
+
+		Simple API with excellent validation support.
+
+		Uncontrolled by default (can use controlled too).
+	Cons:
+		Concept of uncontrolled inputs may confuse beginners.
+
+		Slight learning curve with advanced features.
+
+
+React conditional Rendering:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,235 @@
+npm install @mui/material @emotion/react @emotion/styled
+
+ Integrating Form Libraries
+
+npm install formik
+
+import React from 'react';
+import { useFormik } from 'formik';
+
+function FormikForm() {
+  const formik = useFormik({
+    initialValues: {
+      username: '',
+    },
+    onSubmit: (values) => {
+      console.log('Formik Submit:', values);
+    },
+  });
+
+  return (
+    <form onSubmit={formik.handleSubmit}>
+      <input
+        name="username"
+        onChange={formik.handleChange}
+        value={formik.values.username}
+        placeholder="Username"
+      />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default FormikForm;
+
+--------------------------------------------------------
+
+Using React Hook Form
+
+import React from 'react';
+import { useForm } from 'react-hook-form';
+
+function HookForm() {
+  const { register, handleSubmit, formState: { errors } } = useForm();
+
+  const onSubmit = data => {
+    console.log('React Hook Form Submit:', data);
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <input {...register('email', { required: 'Email is required' })} placeholder="Email" />
+      {errors.email && <p style={{ color: 'red' }}>{errors.email.message}</p>}
+      
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default HookForm;
+
+
+------------------------------------------------------------------------------------
+1.Create React App (React 19)
+npx create-react-app react-form-examples
+cd react-form-examples
+
+2.Install Form Libraries
+npm install formik react-hook-form
+
+
+3.src/
+├── App.js
+├── components/
+│   ├── ControlledForm.js
+│   ├── SubmitForm.js
+│   ├── ValidationForm.js
+│   ├── FormikForm.js
+│   └── HookForm.js
+└── index.js
+
+4.ControlledForm.js
+import React, { useState } from 'react';
+
+function ControlledForm() {
+  const [name, setName] = useState('');
+
+  return (
+    <div>
+      <h3>Controlled Component</h3>
+      <input
+        type="text"
+        placeholder="Enter name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <p>Hello, {name}</p>
+    </div>
+  );
+}
+
+export default ControlledForm;
+
+5.SubmitForm.js
+import React, { useState } from 'react';
+
+function SubmitForm() {
+  const [formData, setFormData] = useState({ name: '', email: '' });
+
+  const handleChange = (e) => {
+    setFormData({...formData, [e.target.name]: e.target.value});
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert(JSON.stringify(formData));
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <h3>Form Submit</h3>
+      <input name="name" placeholder="Name" onChange={handleChange} value={formData.name} />
+      <input name="email" placeholder="Email" onChange={handleChange} value={formData.email} />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default SubmitForm;
+
+6.ValidationForm.js
+import React, { useState } from 'react';
+
+function ValidationForm() {
+  const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
+
+  const handleChange = (value) => {
+    setEmail(value);
+    if (!value.includes('@')) {
+      setError('Email must include @');
+    } else {
+      setError('');
+    }
+  };
+
+  return (
+    <div>
+      <h3>Validation</h3>
+      <input type="email" placeholder="Email" value={email} onChange={(e) => handleChange(e.target.value)} />
+      {error && <p style={{ color: 'red' }}>{error}</p>}
+    </div>
+  );
+}
+
+export default ValidationForm;
+
+7.FormikForm.js
+import React from 'react';
+import { useFormik } from 'formik';
+
+function FormikForm() {
+  const formik = useFormik({
+    initialValues: { username: '' },
+    onSubmit: values => alert(JSON.stringify(values))
+  });
+
+  return (
+    <form onSubmit={formik.handleSubmit}>
+      <h3>Formik</h3>
+      <input name="username" onChange={formik.handleChange} value={formik.values.username} />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default FormikForm;
+
+8.HookForm.js
+import React from 'react';
+import { useForm } from 'react-hook-form';
+
+function HookForm() {
+  const { register, handleSubmit, formState: { errors } } = useForm();
+
+  const onSubmit = data => alert(JSON.stringify(data));
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <h3>React Hook Form</h3>
+      <input {...register('email', { required: 'Email is required' })} placeholder="Email" />
+      {errors.email && <p style={{ color: 'red' }}>{errors.email.message}</p>}
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default HookForm;
+
+9.App.js
+import React from 'react';
+import ControlledForm from './components/ControlledForm';
+import SubmitForm from './components/SubmitForm';
+import ValidationForm from './components/ValidationForm';
+import FormikForm from './components/FormikForm';
+import HookForm from './components/HookForm';
+
+function App() {
+  return (
+    <div style={{ padding: '20px' }}>
+      <h2>React 19 Form Examples</h2>
+      <ControlledForm />
+      <hr />
+      <SubmitForm />
+      <hr />
+      <ValidationForm />
+      <hr />
+      <FormikForm />
+      <hr />
+      <HookForm />
+    </div>
+  );
+}
+
+export default App;
+
+10. index.js
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+
+

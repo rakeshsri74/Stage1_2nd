@@ -1,0 +1,67 @@
+React Redux :-
+
+It allows React components to read data from a Redux Store,and dispatch Actions to the Store to update data.Redux helps apps to scale by providing a sensibly way to manage state through a unidirectional data flow model.React Redux is conceptually simple,It subscribes to the Redux Store,checks to see if the data which your component wants have changed and re-renders your component.
+
+-Redux does not have Dispatcher concept.
+-Redux has an only Store whereas Flux has many Stores
+-The Action objects will be received and handled directly by Store.
+
+
+Why use React Redux?
+-React redux is the official UI binding for react Application.It is kept up-to-date with any API changes to ensure that your React compnents behave as expected.
+-It encourages good 'React' architecture.
+-It implements many performance optimizations internally,which allows to components re-render only it actually needs.
+
+
+To install Redux
+
+npm install redux react-redux --save
+
+What Redux does?
+
+It creates a global state for the whole application,that can be accessed by any of your component.
+
+It is a state management library
+
+You have only one state for your whole app,and not state for each of your component.
+
+=========================================================================
+React-Redux
+
+Is used so we can access Redux's data and modify it by sending action to Redux-actually not Redux,but we'll get there
+
+The official docs state:It lets your React components read data from a Redux store,and dispatch actions to store to update.
+
+==============================================================================
+When working with Redux,you will need three main things:
+
+1.actions:these are objects that should have two properties,one describing the type of action,and one describing what should be changed in the app state.
+
+2.reducers:These are functions that implement the behaviour of the actions,They change the state of the app,based on the action description and state change description
+
+3.store:it brings the action and reducer's together,holding and changing the state for the whole app-there is only one store.
+
+
+
+
+Redux is a state management library often used with frameworks like React, though it's technically framework-agnostic. The core idea? It gives you a centralized place to manage and track the state of your app, especially as it grows in complexity.
+
+Here’s why and when you might want to use Redux:
+
+Why Redux?
+Predictability: Since state changes are handled by pure functions (called reducers), the same inputs always produce the same outputs. This makes debugging and testing much easier.
+
+Centralized State: All your app’s state lives in a single store, making data flow more transparent.
+
+Dev Tools: Redux DevTools let you track every action and state change—great for debugging and time-travel debugging.
+
+Middleware Support: Redux has great support for handling side effects (like API calls) using middleware like Redux Thunk or Redux Saga.
+
+When to Use Redux?
+Complex Applications: If your app has a lot of moving parts, deeply nested components, or shared data across many sections.
+
+Frequent State Updates: Apps like chat apps, dashboards, or real-time data visualizations benefit from structured state management.
+
+Collaboration & Scalability: In large teams, Redux can help enforce consistent patterns and reduce bugs.
+
+That said, Redux can be overkill for simpler applications. React’s built-in useState or useContext might be all you need if the state logic isn't that complex.

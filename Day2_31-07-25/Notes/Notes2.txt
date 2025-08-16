@@ -1,0 +1,36 @@
+Component In React JS
+
+In React JS , we have mainly two types of components.
+
+Functional Component
+Class Component
+
+
+
+Props
+
+We can pass data between parent component to child component.
+
+This is read only.
+
+------------------------------------------------------------------------
+
+Props in React JS
+
+Props are argument passed in React component,Props are passed to component via HTML attributes.
+
+React props are like function arguments in JavaScript and attributes in HTML.
+
+To send props into a component,use the same syntax as HTML attributes.
+
+Component need to communicate (send data to each other) and the way to pass data between component is by using props.
+
+Props is a special keyword in react which stands for properties and is being used for passing data from one component to another.
+
+But the important part here is that data with props are being passed in a uni-directional flow.(One way from parent to child).
+
+Props data are immutable(read-only),which means that data coming from the parent should not be changed by child components.Or we cannot modify the props from inside the component.
+
+Props in function based component
+Props in Class Based component
+

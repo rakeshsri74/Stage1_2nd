@@ -1,0 +1,7 @@
+npm i react-router-dom --save
+npm install @types/react-router-dom --save
+
+npm install axios --save
+
+npm install bootstrap --save
+npm install react-bootstrap --save

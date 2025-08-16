@@ -1,0 +1,12 @@
+Assignment:-
+
+1.Create fake api
+Json files has 
+	products
+		id
+		name
+		price
+
+2.Use async await and perform crud operation(If possible use material ui)
+
+3.Use axios and perform the same
